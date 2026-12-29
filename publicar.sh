@@ -18,7 +18,7 @@ with open("module.json", "w") as f:
 P
 for f in scripts/*.mjs; do node --check "$f"; done
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-zip -qrX "$TMP/shadow-dripper.zip" module.json scripts styles README.md -x '*.DS_Store'
+zip -qrX "$TMP/shadow-dripper.zip" module.json scripts styles assets compendios README.md -x '*.DS_Store' '*/LOCK' '*/LOG' '*/LOG.old'
 git add -A
 git diff --cached --quiet || git commit -qm "Versão $V: $NOTA"
 git tag "v$V"

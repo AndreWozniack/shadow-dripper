@@ -15,6 +15,8 @@ Módulo para o [Foundry VTT](https://foundryvtt.com) 14 que agiliza a mesa de Sh
 - **Barra de ações:** ataques, magias, inventário, talentos, testes e condições do token selecionado.
 - **Combate!:** chama a iniciativa na tela dos jogadores, rola pelos monstros e começa a luta quando todos rolarem.
 - **Aviso de turno:** mostra de quem é a vez e lembra o jogador do que ele pode fazer.
+- **NPCs genéricos:** compêndio com 61 fichas prontas, com token: guardas, mercadores, taverneiros e outros, de seis ancestralidades. As imagens são de domínio público; as origens estão em `assets/tokens/npcs/creditos.txt`.
+- **Borda suave da visão:** desfoque ajustável no limite da visão e da névoa de guerra.
 - **Tochas em metros:** em cenas medidas em metros, converte o alcance das luzes, que o sistema guarda em pés.
 
 Cada pessoa arrasta os painéis para onde quiser. Um duplo clique na alça devolve o painel ao lugar. Nas configurações do módulo, dá para desligar cada um.
