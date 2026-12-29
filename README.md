@@ -15,6 +15,7 @@ Módulo para o [Foundry VTT](https://foundryvtt.com) 14 que agiliza a mesa de Sh
 - **Barra de ações:** ataques, magias, inventário, talentos, testes e condições do token selecionado.
 - **Combate!:** chama a iniciativa na tela dos jogadores, rola pelos monstros e começa a luta quando todos rolarem.
 - **Aviso de turno:** mostra de quem é a vez e lembra o jogador do que ele pode fazer.
+- **Mercado:** o Mestre monta lojas e vendedores com qualquer item físico do mundo ou dos compêndios, com preço, estoque ou de graça, e abre para os jogadores. A compra desconta as moedas, dá o troco e põe o item na ficha. O Mestre também pode dar itens direto. Precisa de um Mestre conectado.
 - **Tochas em metros:** em cenas medidas em metros, converte o alcance das luzes, que o sistema guarda em pés.
 
 Cada pessoa arrasta os painéis para onde quiser. Um duplo clique na alça devolve o painel ao lugar. Nas configurações do módulo, dá para desligar cada um.
@@ -35,6 +36,10 @@ https://github.com/AndreWozniack/shadow-dripper/releases/latest/download/module.
 As versões novas chegam pelo botão **Update**, na mesma tela.
 
 Quem usava o módulo antigo, **Dano e Cura Rápido**, deve desativá-lo.
+
+## Testes
+
+As regras de moeda e estoque têm testes: `node --test testes/*.test.mjs`.
 
 ## Aviso
 

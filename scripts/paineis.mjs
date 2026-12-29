@@ -1,5 +1,6 @@
 import { vida, mudarVida } from "./dano-cura.mjs";
 import { chamarCombate, desenharCombate, montarCombate } from "./combate.mjs";
+import { abrirMercado, botaoDoMercado } from "./mercado.mjs";
 
 // Painel do grupo, faixa de dano e cura e barra de ações. Só no Shadowdark.
 const ID = "shadow-dripper";
@@ -67,7 +68,7 @@ export function criar(id, chave) {
 
 /* Painel do grupo */
 
-function doGrupo(ficha) {
+export function doGrupo(ficha) {
   const escolha = ficha.getFlag(ID, "grupo");
   if (typeof escolha === "boolean") return escolha;
   return game.users.some(u => !u.isGM && u.character === ficha);
@@ -129,6 +130,7 @@ function desenharGrupo() {
     <header class="dc-alca" data-tooltip="Arraste para mover. Duplo clique volta ao lugar.">
       <i class="fa-solid fa-grip-vertical"></i> Grupo
       ${game.user.isGM ? '<button type="button" data-combate aria-label="Chamar o combate" data-tooltip="Combate! Chama a iniciativa dos personagens da cena e dos tokens selecionados."><i class="fa-solid fa-swords"></i> Combate!</button>' : ""}
+      ${botaoDoMercado()}
       <button type="button" data-fechar aria-label="Abrir ou fechar o painel do grupo"><i class="fa-solid fa-chevron-${fechado ? "up" : "down"}"></i></button>
     </header>
     ${fechado ? "" : `<div class="dc-cartoes">${fichas.map(cartao).join("")}</div>`}`;
@@ -152,6 +154,7 @@ function ligarGrupo() {
   grupo.addEventListener("click", e => {
     if (e.target.closest("[data-fechar]")) return game.settings.set(ID, "grupoFechado", !ligado("grupoFechado"));
     if (e.target.closest("[data-combate]")) return chamarCombate();
+    if (e.target.closest("[data-mercado]")) return abrirMercado();
     const alvo = ficha(e);
     if (alvo) irAoToken(alvo);
   });
@@ -461,7 +464,7 @@ Hooks.once("ready", () => {
     desenharCombate();
   }, 60);
   const ganchos = [
-    "controlToken", "canvasReady", "updateUser", "createCombat", "updateCombat", "deleteCombat", "createCombatant", "updateCombatant", "deleteCombatant", "collapseSidebar", "renderPlayers", "renderLightSourceTrackerSDv2", "renderHotbar", "renderSceneNavigation", "renderCombatDock", "closeCombatDock",
+    "controlToken", "canvasReady", "updateUser", "createCombat", "updateCombat", "deleteCombat", "createCombatant", "updateCombatant", "deleteCombatant", "collapseSidebar", "renderPlayers", "renderLightSourceTrackerSDv2", "renderHotbar", "renderSceneNavigation", "renderCombatDock", "closeCombatDock", `${ID}.mercado`,
     ...["Actor", "Item", "ActiveEffect"].flatMap(d => [`create${d}`, `update${d}`, `delete${d}`])
   ];
   for (const g of ganchos) Hooks.on(g, () => redesenhar());
