@@ -16,6 +16,7 @@ Módulo para o [Foundry VTT](https://foundryvtt.com) 14 que agiliza a mesa de Sh
 - **Combate!:** chama a iniciativa na tela dos jogadores, rola pelos monstros e começa a luta quando todos rolarem.
 - **Aviso de turno:** mostra de quem é a vez e lembra o jogador do que ele pode fazer.
 - **NPCs genéricos:** compêndio com 61 fichas prontas, com token: guardas, mercadores, taverneiros e outros, de seis ancestralidades. As imagens são de domínio público; as origens estão em `assets/tokens/npcs/creditos.txt`.
+- **Personagens prontos:** 20 fichas de nível 1, criadas por um botão em Configurações do Jogo > Configurar Configurações > Shadow Dripper. São montadas com os compêndios do sistema; a arte não vem no módulo.
 - **Borda suave da visão:** desfoque ajustável no limite da visão e da névoa de guerra.
 - **Tochas em metros:** em cenas medidas em metros, converte o alcance das luzes, que o sistema guarda em pés.
 
@@ -41,3 +42,7 @@ Quem usava o módulo antigo, **Dano e Cura Rápido**, deve desativá-lo.
 ## Aviso
 
 Projeto de fã, sem vínculo com a The Arcane Library, a Jambô Editora ou a Foundry Gaming. Shadowdark RPG e Tormenta20 pertencem aos seus donos.
+
+## Licença do Shadowdark
+
+Shadow Dripper is an independent product published under the Shadowdark RPG Third-Party License and is not affiliated with The Arcane Library, LLC. Shadowdark RPG © 2023 The Arcane Library, LLC.

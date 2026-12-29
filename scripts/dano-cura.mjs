@@ -1,6 +1,7 @@
 import { focarFaixa } from "./paineis.mjs";
 import "./luz.mjs";
 import "./visao.mjs";
+import "./prontos.mjs";
 
 const ID = "shadow-dripper";
 const { ApplicationV2 } = foundry.applications.api;
