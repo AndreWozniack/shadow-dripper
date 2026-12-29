@@ -3,7 +3,7 @@ import { vida } from "./dano-cura.mjs";
 
 // Chamada de combate, espera da iniciativa e aviso de turno. Só no Shadowdark.
 // Tudo é lido do próprio combate (marca "chamada"), então quem recarrega a página volta ao mesmo ponto.
-const ID = "dano-cura";
+const ID = "shadow-dripper";
 const doJogador = c => c.actor?.type === "Player";
 const falta = c => c.initiative === null;
 const chamado = () => game.combats.find(c => !c.started && c.getFlag(ID, "chamada"));

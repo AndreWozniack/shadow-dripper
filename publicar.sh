@@ -11,16 +11,16 @@ import json, sys
 v, repo = sys.argv[1:]
 m = json.load(open("module.json"))
 m["version"] = v
-m["download"] = f"https://github.com/{repo}/releases/download/v{v}/dano-cura.zip"
+m["download"] = f"https://github.com/{repo}/releases/download/v{v}/shadow-dripper.zip"
 with open("module.json", "w") as f:
     json.dump(m, f, ensure_ascii=False, indent=2)
     f.write("\n")
 P
 for f in scripts/*.mjs; do node --check "$f"; done
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-zip -qrX "$TMP/dano-cura.zip" module.json scripts styles README.md -x '*.DS_Store'
+zip -qrX "$TMP/shadow-dripper.zip" module.json scripts styles README.md -x '*.DS_Store'
 git add -A
 git diff --cached --quiet || git commit -qm "Versão $V: $NOTA"
 git tag "v$V"
 git push -q origin main "v$V"
-gh release create "v$V" "$TMP/dano-cura.zip" module.json --repo "$REPO" --title "v$V" --notes "$NOTA"
+gh release create "v$V" "$TMP/shadow-dripper.zip" module.json --repo "$REPO" --title "v$V" --notes "$NOTA"

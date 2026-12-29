@@ -2,7 +2,7 @@ import { vida, mudarVida } from "./dano-cura.mjs";
 import { chamarCombate, desenharCombate, montarCombate } from "./combate.mjs";
 
 // Painel do grupo, faixa de dano e cura e barra de ações. Só no Shadowdark.
-const ID = "dano-cura";
+const ID = "shadow-dripper";
 export const esc = texto => foundry.utils.escapeHTML(String(texto ?? ""));
 export const ligado = chave => game.settings.get(ID, chave);
 const sinal = n => (Number(n) < 0 ? `${n}` : `+${Number(n) || 0}`);

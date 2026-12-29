@@ -2,8 +2,6 @@
 
 Módulo para o [Foundry VTT](https://foundryvtt.com) 14 que agiliza a mesa de Shadowdark RPG: vida, ações e combate sem abrir a ficha.
 
-No Foundry, ele aparece com o nome **Dano e Cura Rápido** (id `dano-cura`).
-
 ## O que faz
 
 **Em qualquer sistema compatível** (testado com Shadowdark e Tormenta20)
@@ -32,9 +30,11 @@ Funciona junto com o Carousel Combat Tracker e o Monk's TokenBar, mas não preci
 https://github.com/AndreWozniack/shadow-dripper/releases/latest/download/module.json
 ```
 
-3. Entre no mundo e ative **Dano e Cura Rápido** em Gerenciar Módulos.
+3. Entre no mundo e ative **Shadow Dripper** em Gerenciar Módulos.
 
 As versões novas chegam pelo botão **Update**, na mesma tela.
+
+Quem usava o módulo antigo, **Dano e Cura Rápido**, deve desativá-lo.
 
 ## Aviso
 

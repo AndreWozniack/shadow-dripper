@@ -1,7 +1,7 @@
 import { focarFaixa } from "./paineis.mjs";
 import "./luz.mjs";
 
-const ID = "dano-cura";
+const ID = "shadow-dripper";
 const { ApplicationV2 } = foundry.applications.api;
 const NAVIO = "senhor-dos-afogados.embarcacao";
 
@@ -115,6 +115,12 @@ Hooks.once("init", () => {
       return true;
     }
   });
+});
+
+// Até a versão 2, o módulo se chamava dano-cura. Com os dois ligados, tudo aparece em dobro.
+Hooks.once("ready", () => {
+  if (!game.user.isGM || !game.modules.get("dano-cura")?.active) return;
+  ui.notifications.warn("Desative o módulo Dano e Cura Rápido: o Shadow Dripper já faz tudo o que ele fazia.", { permanent: true });
 });
 
 Hooks.on("getSceneControlButtons", controls => {
