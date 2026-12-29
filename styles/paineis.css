@@ -166,3 +166,5 @@
 #dc-mercado .dc-quantos input { width: 64px; }
 #dc-mercado .dc-recebem { margin-bottom: 10px; }
 #dc-mercado .dc-quantos { margin-bottom: 10px; }
+.dc-modelo { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+.dc-modelo input { flex: none; }

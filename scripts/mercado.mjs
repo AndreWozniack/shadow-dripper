@@ -1,5 +1,6 @@
 import { doGrupo, esc } from "./paineis.mjs";
 import { LIMITE, emCobre, emFila, entrega, pagar, precoDaLinha, precoEmTexto, recusa } from "./mercado-regras.mjs";
+import { EQUIPAMENTO, MODELOS } from "./mercado-modelos.mjs";
 
 // Mercado: lojas do Mestre, compra dos jogadores e entrega direta de itens. Só no Shadowdark.
 const ID = "shadow-dripper";
@@ -50,8 +51,8 @@ const contar = texto => ChatMessage.create({ content: `<p><i class="fa-solid fa-
 const vezes = (qtd, item) => `${qtd > 1 ? `${qtd}× ` : ""}<strong>${esc(item.name)}</strong>`;
 
 const soMestre = {
-  async criar({ id }) {
-    await salvar([...copia(lojas()), { id, nome: "Nova loja", img: "icons/svg/item-bag.svg", fala: "", aberta: false, itens: [] }]);
+  async criar({ id, dados }) {
+    await salvar([...copia(lojas()), { nome: "Nova loja", img: "icons/svg/item-bag.svg", fala: "", itens: [], ...dados, id, aberta: false }]);
   },
   async apagar({ loja }) {
     await salvar(copia(lojas()).filter(l => l.id !== loja));
@@ -165,6 +166,34 @@ const novaLinha = item => ({
   gratis: false,
   estoque: null
 });
+
+// Pergunta de qual modelo partir. Devolve a chave ou "" para loja vazia; outra coisa se o Mestre desistir.
+function escolherModelo() {
+  const opcao = (valor, nome, sobre) => `<label class="dc-modelo"><input type="radio" name="modelo" value="${valor}" ${valor ? "" : "checked"}> <span><strong>${nome}</strong><br><small>${sobre}</small></span></label>`;
+  return DialogV2.wait({
+    window: { title: "Nova loja", icon: "fa-solid fa-store" },
+    position: { width: 420 },
+    content: opcao("", "Loja vazia", "você escolhe os itens") + Object.entries(MODELOS).map(([chave, m]) => opcao(chave, m.nome, m.sobre)).join(""),
+    buttons: [
+      { action: "criar", label: "Criar", icon: "fa-solid fa-check", default: true, callback: (evento, botao) => botao.form.elements.modelo.value },
+      { action: "cancelar", label: "Cancelar", icon: "fa-solid fa-xmark", callback: () => false }
+    ],
+    rejectClose: false
+  });
+}
+
+async function lojaDoModelo(chave) {
+  const { nome, fala, retrato, itens } = MODELOS[chave];
+  const faltam = [];
+  const linhas = await Promise.all(itens.map(async ({ item, estoque, po }) => {
+    const dados = await copiarItem(`Compendium.shadowdark.gear.Item.${EQUIPAMENTO[item]}`).catch(() => null);
+    if (!dados) return void faltam.push(item);
+    const linha = novaLinha(dados);
+    return { ...linha, estoque, preco: po ? { gp: po, sp: 0, cp: 0 } : linha.preco };
+  }));
+  if (faltam.length) ui.notifications.warn(`Itens do modelo que não achei no compêndio: ${faltam.join(", ")}.`);
+  return { nome, fala, img: `modules/${ID}/assets/tokens/npcs/${retrato}.webp`, itens: linhas.filter(Boolean) };
+}
 
 async function itensSoltos(evento) {
   const dados = foundry.applications.ux.TextEditor.implementation.getDragEventData(evento);
@@ -381,8 +410,10 @@ class Mercado extends ApplicationV2 {
       case "escolher":
         return this.#escolher([botao.dataset.uuid]);
       case "criar": {
+        const modelo = await escolherModelo();
+        if (typeof modelo !== "string") return null;
         const id = foundry.utils.randomID();
-        await pedir("criar", { id });
+        await pedir("criar", { id, dados: MODELOS[modelo] ? await lojaDoModelo(modelo) : {} });
         this.loja = id;
         this.busca = "";
         return this.render();
