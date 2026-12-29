@@ -1,7 +1,7 @@
 {
   "id": "shadow-dripper",
   "title": "Shadow Dripper",
-  "description": "Janela para aplicar dano e cura nos tokens selecionados (Shadowdark, Tormenta20 e Casco de Embarcação). No Shadowdark, também mostra o painel do grupo, a faixa de dano e cura, a barra de ações e os avisos de combate e de turno.",
+  "description": "Janela para aplicar dano e cura nos tokens selecionados (Shadowdark, Tormenta20 e Casco de Embarcação). No Shadowdark, também mostra o painel do grupo, a faixa de dano e cura, a barra de ações, os avisos de combate e de turno e o mercado de itens.",
   "version": "3.0.0",
   "compatibility": {
     "minimum": "14",
