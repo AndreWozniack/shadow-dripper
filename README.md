@@ -25,10 +25,16 @@ Funciona junto com o Carousel Combat Tracker e o Monk's TokenBar, mas não preci
 
 ## Como instalar
 
-1. Baixe este repositório em **Code > Download ZIP** e extraia.
-2. Renomeie a pasta para `dano-cura`. O nome precisa ser esse.
-3. Copie a pasta para `Data/modules/` do seu Foundry.
-4. Reinicie o Foundry e ative **Dano e Cura Rápido** em Gerenciar Módulos.
+1. No Foundry, volte ao Setup e abra **Add-on Modules > Install Module**.
+2. Em **Manifest URL**, cole o endereço abaixo e clique em **Install**:
+
+```
+https://github.com/AndreWozniack/shadow-dripper/releases/latest/download/module.json
+```
+
+3. Entre no mundo e ative **Dano e Cura Rápido** em Gerenciar Módulos.
+
+As versões novas chegam pelo botão **Update**, na mesma tela.
 
 ## Aviso
 

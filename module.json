@@ -2,7 +2,7 @@
   "id": "dano-cura",
   "title": "Dano e Cura Rápido",
   "description": "Janela para aplicar dano e cura nos tokens selecionados (Shadowdark, Tormenta20 e Casco de Embarcação). No Shadowdark, também mostra o painel do grupo, a faixa de dano e cura, a barra de ações e os avisos de combate e de turno.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -14,5 +14,8 @@
   ],
   "esmodules": [
     "scripts/dano-cura.mjs"
-  ]
+  ],
+  "url": "https://github.com/AndreWozniack/shadow-dripper",
+  "manifest": "https://github.com/AndreWozniack/shadow-dripper/releases/latest/download/module.json",
+  "download": "https://github.com/AndreWozniack/shadow-dripper/releases/download/v2.3.1/dano-cura.zip"
 }
