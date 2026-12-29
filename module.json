@@ -1,0 +1,18 @@
+{
+  "id": "dano-cura",
+  "title": "Dano e Cura Rápido",
+  "description": "Janela para aplicar dano e cura nos tokens selecionados (Shadowdark, Tormenta20 e Casco de Embarcação). No Shadowdark, também mostra o painel do grupo, a faixa de dano e cura, a barra de ações e os avisos de combate e de turno.",
+  "version": "2.3.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "André"
+    }
+  ],
+  "esmodules": [
+    "scripts/dano-cura.mjs"
+  ]
+}
