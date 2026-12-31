@@ -1,6 +1,7 @@
 import { focarFaixa } from "./paineis.mjs";
 import "./luz.mjs";
 import "./visao.mjs";
+import "./iluminacao.mjs";
 import "./prontos.mjs";
 
 const ID = "shadow-dripper";
